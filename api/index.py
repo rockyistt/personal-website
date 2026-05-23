@@ -5,7 +5,7 @@ Deployed on Vercel Serverless
 """
 
 import os
-from flask import Flask, render_template_string, request, send_file
+from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "prod-secret-key-vercel"
@@ -1063,7 +1063,7 @@ HTML_TEMPLATE = """
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <img src="/public/profile.jpg" alt="{{ name }}" class="profile-image">
+                        <img src="https://raw.githubusercontent.com/rockyistt/personal-website/main/public/profile.jpg" alt="{{ name }}" class="profile-image">
                     </div>
                 </div>
             </div>
@@ -1293,24 +1293,6 @@ def render_content(lang):
         'project_modals': project_modals,
         'styles': STYLES,
     }
-
-@app.route("/public/profile.jpg")
-def serve_profile_image():
-    """Serve profile image from public directory"""
-    # Try multiple possible locations for the image file
-    possible_paths = [
-        os.path.join(os.path.dirname(__file__), '..', 'public', 'profile.jpg'),
-        os.path.join(os.path.dirname(__file__), 'public', 'profile.jpg'),
-        '/public/profile.jpg',
-        './public/profile.jpg',
-    ]
-    
-    for image_path in possible_paths:
-        if os.path.exists(image_path):
-            return send_file(image_path, mimetype='image/jpeg', cache_timeout=86400)
-    
-    # If image not found locally, return error with debugging info
-    return f"Image not found. Checked paths: {possible_paths}. CWD: {os.getcwd()}", 404
 
 @app.route("/")
 def home():
