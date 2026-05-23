@@ -5,7 +5,7 @@ Deployed on Vercel Serverless (GitHub CDN: 2025-01-09 Build)
 """
 
 import os
-from flask import Flask, render_template_string, request
+from flask import Flask, render_template_string, request, make_response
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "prod-secret-key-vercel"
@@ -1301,7 +1301,6 @@ def home():
     context = render_content(lang)
     response = render_template_string(HTML_TEMPLATE, **context)
     # Disable caching to ensure latest version is served
-    from flask import make_response
     resp = make_response(response)
     resp.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
     resp.headers['Pragma'] = 'no-cache'
