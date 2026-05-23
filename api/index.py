@@ -587,10 +587,11 @@ nav {
 }
 
 .profile-image {
-    width: 380px;
-    height: 380px;
+    width: 340px;
+    height: 480px;
     border-radius: 20px;
     object-fit: cover;
+    object-position: center 35%;
     box-shadow: 0 30px 60px rgba(0, 102, 204, 0.2);
     border: 3px solid var(--primary);
     transition: transform 0.3s ease;
