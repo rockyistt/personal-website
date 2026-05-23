@@ -1296,11 +1296,21 @@ def render_content(lang):
 
 @app.route("/public/profile.jpg")
 def serve_profile_image():
-    """Serve profile image"""
-    image_path = os.path.join(os.path.dirname(__file__), '..', 'public', 'profile.jpg')
-    if os.path.exists(image_path):
-        return send_file(image_path, mimetype='image/jpeg')
-    return "Image not found", 404
+    """Serve profile image from public directory"""
+    # Try multiple possible locations for the image file
+    possible_paths = [
+        os.path.join(os.path.dirname(__file__), '..', 'public', 'profile.jpg'),
+        os.path.join(os.path.dirname(__file__), 'public', 'profile.jpg'),
+        '/public/profile.jpg',
+        './public/profile.jpg',
+    ]
+    
+    for image_path in possible_paths:
+        if os.path.exists(image_path):
+            return send_file(image_path, mimetype='image/jpeg', cache_timeout=86400)
+    
+    # If image not found locally, return error with debugging info
+    return f"Image not found. Checked paths: {possible_paths}. CWD: {os.getcwd()}", 404
 
 @app.route("/")
 def home():
