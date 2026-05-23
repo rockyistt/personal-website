@@ -1299,7 +1299,14 @@ def render_content(lang):
 def home():
     lang = get_language()
     context = render_content(lang)
-    return render_template_string(HTML_TEMPLATE, **context)
+    response = render_template_string(HTML_TEMPLATE, **context)
+    # Disable caching to ensure latest version is served
+    from flask import make_response
+    resp = make_response(response)
+    resp.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+    resp.headers['Pragma'] = 'no-cache'
+    resp.headers['Expires'] = '0'
+    return resp
 
 @app.route("/project/<project_id>")
 def project_detail(project_id):
