@@ -5,7 +5,7 @@ Deployed on Vercel Serverless
 """
 
 import os
-from flask import Flask, render_template_string, request
+from flask import Flask, render_template_string, request, send_file
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "prod-secret-key-vercel"
@@ -1293,6 +1293,14 @@ def render_content(lang):
         'project_modals': project_modals,
         'styles': STYLES,
     }
+
+@app.route("/public/profile.jpg")
+def serve_profile_image():
+    """Serve profile image"""
+    image_path = os.path.join(os.path.dirname(__file__), '..', 'public', 'profile.jpg')
+    if os.path.exists(image_path):
+        return send_file(image_path, mimetype='image/jpeg')
+    return "Image not found", 404
 
 @app.route("/")
 def home():
