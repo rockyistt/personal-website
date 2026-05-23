@@ -46,90 +46,6 @@ EXPERTISE = {
     ]
 }
 
-EXPERIENCES = {
-    "en": [
-        {
-            "title": "AI/LLM Test Automation & Insight Extraction",
-            "company": "Accenture NL | Industry X Division",
-            "period": "Nov 2025 - Present",
-            "location": "Netherlands",
-            "highlights": [
-                "Designed and delivered end-to-end LLM-driven automation solution replacing manual GIS test authoring",
-                "Built two-stage fine-tuned CodeLlama-7B framework with LoRA/PEFT achieving 35%+ efficiency gains",
-                "Engineered JSON-to-instruction pipeline converting 44,000+ raw GIS records into 863 high-quality training data",
-                "Designed hybrid RAG system (dense cosine + weighted keyword) with OOD calibration for robustness",
-                "Delivered production-ready solution targeting 30% reduction in validation effort for Energy & Utility clients"
-            ]
-        },
-        {
-            "title": "Shared Mobility User Behavior Modeling & Spatial Intelligence",
-            "company": "University of Twente | PhD Research",
-            "period": "Oct 2021 - Present",
-            "location": "Netherlands",
-            "highlights": [
-                "Architected high-frequency web scraper harvesting 4-city geolocation data for behavioral analysis",
-                "Developed Latent Class Models and Binary Logit models identifying user segments and behavioral drivers",
-                "Implemented data quality framework ensuring high-fidelity inputs for advanced statistical modeling",
-                "Created interactive Power BI dashboards identifying user growth opportunities through behavioral classification",
-                "Analyzed socio-economic and behavioral variables forecasting usage barriers for mobility providers"
-            ]
-        },
-        {
-            "title": "Spatiotemporal Modeling of Urban Accessibility (GPS Trajectories)",
-            "company": "Beijing Jiaotong University | Master Thesis",
-            "period": "Sep 2018 - June 2021",
-            "location": "China",
-            "highlights": [
-                "Engineered end-to-end data pipeline processing 136GB of Floating Car Data (GPS trajectories)",
-                "Integrated trajectory datasets with POI data for spatial context enrichment",
-                "Applied K-means and DBSCAN clustering discovering distinct urban accessibility zones",
-                "Developed spatial accessibility models incorporating POI entropy and reliability constraints",
-                "Published research in Journal of Advanced Transportation (2021)"
-            ]
-        }
-    ],
-    "zh": [
-        {
-            "title": "AI/LLM测试自动化与信息抽取系统",
-            "company": "埃森哲 (Accenture NL) | Industry X部门",
-            "period": "2025年11月 - 至今",
-            "location": "荷兰",
-            "highlights": [
-                "主导设计并交付端到端LLM驱动的GIS自动化测试方案，取代传统人工编写流程",
-                "构建基于CodeLlama-7B的两阶段微调框架，使用LoRA/PEFT技术，实现35%+效率提升",
-                "开发JSON-to-instruction管道，将44000+原始GIS记录精炼为863条高质量训练数据",
-                "设计混合RAG系统（密集余弦相似度+加权关键词），通过OOD校准增强鲁棒性",
-                "交付产业级AI解决方案，为能源与公用事业客户减少30%验证工作量"
-            ]
-        },
-        {
-            "title": "共享微出行用户行为建模与空间智能系统",
-            "company": "荷兰特温特大学 | 博士研究项目",
-            "period": "2021年10月 - 至今",
-            "location": "荷兰",
-            "highlights": [
-                "架构高频网页爬虫系统，监测4个城市共享出行地理位置数据",
-                "开发潜类选择模型和二项Logit模型识别用户分群和行为驱动因素",
-                "实现数据质量框架确保高保真输入用于高级统计建模",
-                "创建交互式Power BI仪表板，通过行为分类识别用户增长机会",
-                "分析社经学和行为学变量预测影响出行工具使用的障碍"
-            ]
-        },
-        {
-            "title": "基于GPS轨迹的城市可达性时空建模",
-            "company": "北京交通大学 | 硕士论文项目",
-            "period": "2018年9月 - 2021年6月",
-            "location": "中国",
-            "highlights": [
-                "工程化设计端到端数据处理管道，高效处理136GB浮动车GPS轨迹数据",
-                "集成轨迹数据与POI数据进行空间语境丰富化",
-                "应用K-means和DBSCAN聚类发现不同城市可达性特征分区",
-                "开发融合POI熵度与可靠性约束的空间可达性模型",
-                "在《Advanced Transportation》期刊发表研究成果 (2021)"
-            ]
-        }
-    ]
-}
 
 EDUCATION = {
     "en": [
@@ -1105,7 +1021,6 @@ HTML_TEMPLATE = """
                 <ul class="nav-menu">
                     <li><a href="#expertise">{{ expertise_label }}</a></li>
                     <li><a href="#projects">{{ projects_label }}</a></li>
-                    <li><a href="#experience">{{ experience_label }}</a></li>
                     <li><a href="#education">{{ education_label }}</a></li>
                 </ul>
                 <button class="lang-toggle" onclick="toggleLanguage()">{{ lang_toggle }}</button>
@@ -1155,16 +1070,6 @@ HTML_TEMPLATE = """
                 <h2>{{ projects_label }}</h2>
                 <div class="projects-grid">
                     {{ projects_html|safe }}
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience">
-            <div class="container">
-                <h2>{{ experience_label }}</h2>
-                <div class="timeline">
-                    {{ experience_html|safe }}
                 </div>
             </div>
         </section>
@@ -1251,7 +1156,6 @@ def render_content(lang):
     labels = {
         'expertise': 'Core Competencies' if is_en else '核心能力',
         'projects': 'Featured Projects' if is_en else '特色项目',
-        'experience': 'Professional Experience' if is_en else '工作经验',
         'education': 'Education & Awards' if is_en else '教育与获奖',
         'awards': 'Awards' if is_en else '获奖',
         'publications': 'Publications' if is_en else '发表论文',
@@ -1272,23 +1176,6 @@ def render_content(lang):
                 {''.join([f'<span class="skill-tag">{skill}</span>' for skill in item['skills']])}
             </div>
         </div>""" for item in expertise_data
-    ])
-    
-    # Experience HTML
-    experience_data = EXPERIENCES['en'] if is_en else EXPERIENCES['zh']
-    experience_html = ''.join([
-        f"""<div class="timeline-item">
-            <div class="timeline-header">
-                <div>
-                    <div class="timeline-title">{exp['title']}</div>
-                    <div class="timeline-company">{exp['company']}</div>
-                </div>
-                <div class="timeline-period">{exp['period']}</div>
-            </div>
-            <ul class="timeline-highlights">
-                {''.join([f'<li>{h}</li>' for h in exp['highlights']])}
-            </ul>
-        </div>""" for exp in experience_data
     ])
     
     # Education HTML
@@ -1375,7 +1262,6 @@ def render_content(lang):
         'email': PROFILE['email'],
         'linkedin': PROFILE['linkedin'],
         'expertise_label': labels['expertise'],
-        'experience_label': labels['experience'],
         'education_label': labels['education'],
         'projects_label': labels['projects'],
         'awards_label': labels['awards'],
@@ -1384,7 +1270,6 @@ def render_content(lang):
         'contact_label': labels['contact'],
         'lang_toggle': labels['lang_toggle'],
         'expertise_html': expertise_html,
-        'experience_html': experience_html,
         'education_html': education_html,
         'awards_html': awards_html,
         'publications_html': publications_html,
