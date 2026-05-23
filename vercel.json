@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pip install -r requirements.txt",
+  "buildCommand": "echo 'Build timestamp: 2025-01-09T23:30' && pip install -r requirements.txt",
   "outputDirectory": ".",
   "env": {
     "FORCE_BUILD": "true"
