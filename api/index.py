@@ -1401,6 +1401,10 @@ def project_detail(project_id):
     
     return detail_html
 
+@app.route("/version")
+def version():
+    return {"version": "3552c25", "timestamp": "2025-01-09T23:45Z", "image": "GitHub CDN enabled"}, 200
+
 @app.route("/health")
 def health():
     return {"status": "ok", "message": "Updated code running - GitHub CDN test version"}, 200
