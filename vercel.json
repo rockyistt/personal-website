@@ -3,11 +3,6 @@
   "outputDirectory": ".",
   "routes": [
     {
-      "src": "^/public/(.*)",
-      "dest": "/public/$1",
-      "status": 200
-    },
-    {
       "src": "^/project/(.*)$",
       "dest": "/api/index.py"
     },
