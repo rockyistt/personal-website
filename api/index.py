@@ -1019,6 +1019,7 @@ footer a:hover { text-decoration: underline; }
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
+<!-- Build: 2025-01-09T23:00 | GitHub CDN Image Fix -->
 <html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
