@@ -1350,8 +1350,8 @@ def render_content(lang):
     publications_html = ''.join([
         f"""<li>
             <strong>📄 {pub['title']}</strong><br>
-            <em>{pub['journal']}</em> ({pub['year']})<br>
-            <a href="{pub['doi']}" target="_blank" style="color: var(--accent); font-size: 0.9rem;">DOI Link</a>
+            {f'<em>{pub["journal"]}</em>' if 'journal' in pub else f'<em>{pub.get("conference", "")}</em>'} ({pub['year']})<br>
+            {f'<a href="{pub["doi"]}" target="_blank" style="color: var(--accent); font-size: 0.9rem;">DOI Link</a>' if 'doi' in pub else (f'📍 {pub.get("location", "")}' if 'location' in pub else (f'Status: {pub.get("status", "")}' if 'status' in pub else ''))}
         </li>""" for pub in publications_data
     ])
     
