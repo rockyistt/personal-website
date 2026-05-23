@@ -1034,7 +1034,7 @@ HTML_TEMPLATE = """
     <nav>
         <div class="container">
             <div class="nav-inner">
-                <a href="/" class="logo">👨‍🎓 Luqi [UPDATED 2025-01-09]</a>
+                <a href="/" class="logo">👨‍🎓 Luqi</a>
                 <ul class="nav-menu">
                     <li><a href="#expertise">{{ expertise_label }}</a></li>
                     <li><a href="#projects">{{ projects_label }}</a></li>
