@@ -1,7 +1,7 @@
 """
 Luqi Dong - Professional Portfolio Website
 Modern, Enterprise-Grade Design with Bilingual Support
-Deployed on Vercel Serverless
+Deployed on Vercel Serverless (Updated: GitHub CDN Images)
 """
 
 import os
