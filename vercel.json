@@ -1,6 +1,9 @@
 {
   "buildCommand": "pip install -r requirements.txt",
   "outputDirectory": ".",
+  "env": {
+    "FORCE_BUILD": "true"
+  },
   "routes": [
     {
       "src": "^/project/(.*)$",
