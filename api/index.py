@@ -4,9 +4,10 @@ Modern, Enterprise-Grade Design with Bilingual Support
 Deployed on Vercel Serverless
 """
 
-from flask import Flask, render_template_string, request
+import os
+from flask import Flask, render_template_string, request, send_from_directory
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), '..', 'public'))
 app.config["SECRET_KEY"] = "prod-secret-key-vercel"
 
 # Enhanced Bilingual Content Data Structure
@@ -585,6 +586,20 @@ nav {
     align-items: center;
 }
 
+.profile-image {
+    width: 380px;
+    height: 380px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 30px 60px rgba(0, 102, 204, 0.2);
+    border: 3px solid var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.02);
+}
+
 .avatar-ring {
     width: 400px;
     height: 400px;
@@ -1048,7 +1063,7 @@ HTML_TEMPLATE = """
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="avatar-ring">🚀</div>
+                        <img src="/public/profile.jpg" alt="{{ name }}" class="profile-image">
                     </div>
                 </div>
             </div>
@@ -1278,6 +1293,12 @@ def render_content(lang):
         'project_modals': project_modals,
         'styles': STYLES,
     }
+
+@app.route("/public/<path:filename>")
+def serve_public(filename):
+    """Serve static files from public directory"""
+    public_dir = os.path.join(os.path.dirname(__file__), '..', 'public')
+    return send_from_directory(public_dir, filename)
 
 @app.route("/")
 def home():
