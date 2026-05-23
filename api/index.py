@@ -1311,18 +1311,20 @@ def render_content(lang):
     # Projects HTML
     projects_data = PROJECTS['en'] if is_en else PROJECTS['zh']
     projects_html = ''.join([
-        f"""<div class="project-card" onclick="openModal('{proj['id']}')">
-            <div class="project-header">
-                <div class="project-title">{proj['title']}</div>
-                <div class="project-category">{proj['category']}</div>
-                <div class="project-year">{proj['year']}</div>
+        f"""<a href="/project/{proj['id']}?lang={lang}" style="text-decoration: none; color: inherit; display: block;">
+            <div class="project-card" style="cursor: pointer;">
+                <div class="project-header">
+                    <div class="project-title">{proj['title']}</div>
+                    <div class="project-category">{proj['category']}</div>
+                    <div class="project-year">{proj['year']}</div>
+                </div>
+                <p class="project-summary">{proj['summary']}</p>
+                <div class="project-tags">
+                    {''.join([f'<span class="project-tag">{tag}</span>' for tag in proj['tags']])}
+                </div>
+                <button class="project-cta" style="pointer-events: none;">{labels['learn_more']}</button>
             </div>
-            <p class="project-summary">{proj['summary']}</p>
-            <div class="project-tags">
-                {''.join([f'<span class="project-tag">{tag}</span>' for tag in proj['tags']])}
-            </div>
-            <button class="project-cta">{labels['learn_more']}</button>
-        </div>""" for proj in projects_data
+        </a>""" for proj in projects_data
     ])
     
     # Project Modals HTML
@@ -1397,6 +1399,99 @@ def home():
     lang = get_language()
     context = render_content(lang)
     return render_template_string(HTML_TEMPLATE, **context)
+
+@app.route("/project/<project_id>")
+def project_detail(project_id):
+    """Display project detail page"""
+    lang = request.args.get('lang', 'en')
+    is_en = lang == 'en'
+    
+    # Get all projects
+    all_projects = PROJECTS['en'] if is_en else PROJECTS['zh']
+    
+    # Find the matching project
+    project = None
+    for proj in all_projects:
+        if proj['id'] == project_id:
+            project = proj
+            break
+    
+    if not project:
+        return "Project not found", 404
+    
+    # Create project detail page
+    detail_html = f"""
+    <!DOCTYPE html>
+    <html lang="{lang}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{project['title']} - Luqi Dong</title>
+        <style>
+            {STYLES}
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-inner">
+                <a href="/?lang={lang}" class="logo">👨‍🎓 Luqi</a>
+                <button class="lang-toggle" onclick="toggleLanguage()">{'中文' if is_en else 'English'}</button>
+            </div>
+        </nav>
+
+        <main style="padding-top: 80px;">
+            <div class="container">
+                <a href="/?lang={lang}#projects" style="color: var(--primary); margin-bottom: 2rem; display: inline-block;">← Back to Projects</a>
+                
+                <div style="border-left: 4px solid var(--primary); padding-left: 2rem; margin: 2rem 0;">
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                        {project['category']} • {project['year']}
+                    </div>
+                    <h1 style="color: var(--primary); margin-bottom: 1rem;">{project['title']}</h1>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0;">
+                        {f'<a href="{project["github_link"]}" target="_blank" style="background: var(--primary); color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none;">GitHub</a>' if project.get('github_link') else ''}
+                        {f'<a href="{project["paper_link"]}" target="_blank" style="background: var(--primary); color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none;">论文/Paper</a>' if project.get('paper_link') else ''}
+                        {f'<a href="{project["demo_link"]}" target="_blank" style="background: var(--primary); color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none;">Demo</a>' if project.get('demo_link') else ''}
+                    </div>
+                </div>
+
+                <div style="margin: 3rem 0;">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">{"关键成就" if not is_en else "Key Achievements"}</h2>
+                    <ul style="margin-left: 2rem;">
+                        {''.join([f'<li style="margin-bottom: 0.8rem; color: var(--text-secondary);">{ach}</li>' for ach in project.get('key_achievements', [])])}
+                    </ul>
+                </div>
+
+                <div style="background: var(--gray-50); padding: 2rem; border-radius: 12px; margin: 3rem 0;">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">{"项目描述" if not is_en else "Project Description"}</h2>
+                    <div style="color: var(--text-secondary); line-height: 1.8; white-space: pre-wrap;">
+                        {project['description']}
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2rem 0;">
+                    {' '.join([f'<span style="background: var(--primary-light); color: var(--primary); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">{tag}</span>' for tag in project.get('tags', [])])}
+                </div>
+            </div>
+        </main>
+
+        <footer style="text-align: center; padding: 3rem; color: var(--text-secondary); border-top: 1px solid var(--border); margin-top: 5rem;">
+            <p>© 2024 Luqi Dong. All rights reserved.</p>
+        </footer>
+
+        <script>
+            function toggleLanguage() {{
+                const currentLang = "{lang}";
+                const newLang = currentLang === 'en' ? 'zh' : 'en';
+                window.location.href = '/project/{project_id}?lang=' + newLang;
+            }}
+        </script>
+    </body>
+    </html>
+    """
+    
+    return detail_html
 
 @app.route("/health")
 def health():
