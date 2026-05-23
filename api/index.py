@@ -1,7 +1,7 @@
 """
 Luqi Dong - Professional Portfolio Website
 Modern, Enterprise-Grade Design with Bilingual Support
-Deployed on Vercel Serverless (Updated: GitHub CDN Images)
+Deployed on Vercel Serverless (GitHub CDN: 2025-01-09 Build)
 """
 
 import os
@@ -19,7 +19,7 @@ PROFILE = {
     "location_en": "Enschede, Netherlands",
     "location_zh": "荷兰恩斯赫德",
     "email": "l.rockydong@outlook.com",
-    "linkedin": "https://www.linkedin.com/in/luqi-dong-3a55bb23b/",
+    "linkedin": "https://www.linkedin.com/in/luqi-dong/",
     "github": "https://github.com/rockyistt",
 }
 
