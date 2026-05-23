@@ -1396,4 +1396,4 @@ def project_detail(project_id):
 
 @app.route("/health")
 def health():
-    return {"status": "ok"}, 200
+    return {"status": "ok", "message": "Updated code running - GitHub CDN test version"}, 200
