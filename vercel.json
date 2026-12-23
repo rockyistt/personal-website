@@ -1,23 +1,9 @@
 {
-  "buildCommand": "pip install -r requirements.txt",
-  "outputDirectory": ".",
-  "routes": [
-    {
-      "src": "^/project/(.*)$",
-      "dest": "/api/index.py"
-    },
-    {
-      "src": "^/health$",
-      "dest": "/api/index.py"
-    },
-    {
-      "src": "^/version$",
-      "dest": "/api/index.py"
-    },
-    {
-      "src": ".*",
-      "dest": "/api/index.py"
-    }
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/project/:path*", "destination": "/", "permanent": false }
   ]
 }
-
