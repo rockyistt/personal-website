@@ -1,17 +1,33 @@
-// 页面切换、北京地图、数据块、ArcGIS 规则，语言切换在 lang.js
+// 页面切换、智能体演示、北京地图、数据块、ArcGIS 规则，语言切换在 lang.js
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const zh=()=>document.documentElement.lang.startsWith('zh'),L=(a,b)=>zh()?a:b;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const T=['home','projects','research','experience','skills'],PJ=['shared','trajectory','rollout','bikes','arcgis'],V=[...T,...PJ];
+const T=['home','projects','research','experience','skills'],PJ=['agents','shared','trajectory','rollout','bikes','arcgis','data'],V=[...T,...PJ];
 let cur='home';
 function route(){const h=location.hash.slice(1);cur=V.includes(h)?h:'home';
  V.forEach(v=>$('v-'+v).hidden=v!==cur);
  document.querySelectorAll('.nav-link').forEach(a=>a.getAttribute('href')==='#'+(PJ.includes(cur)?'projects':cur)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- names();document.querySelector('.nav-link[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});scrollTo(0,0)}
+ names();document.querySelector('.nav-link[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});const s=!V.includes(h)&&h&&$(h);s?s.scrollIntoView():scrollTo(0,0)}
 const label=v=>$('v-'+v).dataset[zh()?'zh':'en'];
 function names(){document.title=label(cur);const p=PJ.includes(cur),G=p?PJ:T,n=G[G.indexOf(cur)+1];
  $('next').innerHTML=(cur==='home'?'<span></span>':p?`<a href="#projects">${L('← 全部项目','← All projects')}</a>`:`<a href="#home">${L('← 主页','← Home')}</a>`)+(n?`<a href="#${n}">${L('下一页：','Next: ')}${esc(label(n))} →</a>`:'')}
+
+// 智能体演示：虚构示例
+const A=[
+ {n:['有相似案例','Similar case exists'],q:['测试能否新建、修改并删除一个开关柜','Test creating, editing and deleting a switchgear unit'],
+  s:[['理解需求','Understand','对象：开关柜。操作：新建、修改、删除','Object: switchgear. Actions: create, edit, delete'],['规划步骤','Plan','4 步：新建 → 修改属性 → 删除 → 确认已删除','4 steps: create → edit attribute → delete → confirm removal'],['检索模板','Retrieve','找到高度相似的历史模板，直接复用',"Finds a close past template and reuses it",1],['生成脚本','Draft','{ "action": "create", "object": "switchgear" }','{ "action": "create", "object": "switchgear" }',0,1],['校验','Check','字段齐全、顺序正确，可以导出','All fields present, order correct, ready to export']]},
+ {n:['无相似案例','Unseen request'],q:['测试把一段电缆拆成两段后，连接关系是否保留','Test whether connections survive when a cable is split in two'],
+  s:[['理解需求','Understand','对象：电缆。操作：拆分、检查连接','Object: cable. Actions: split, check connections'],['规划步骤','Plan','3 步：选中 → 拆分 → 检查两端连接','3 steps: select → split → check both ends'],['检索模板','Retrieve','相似度低于阈值，不套用模板','Similarity is below the threshold, so no template is forced'],['微调模型','Fine-tuned model','逐步补全缺少的步骤','Fills in the missing steps one at a time',1],['校验','Check','结构正确；标记为“模型生成”，提醒重点查看','Structure is valid; marked as model-generated for closer review']]},
+ {n:['脚本有错误','Script has an error'],q:['测试修改变压器的额定容量','Test changing the rated capacity of a transformer'],
+  s:[['理解需求','Understand','对象：变压器。操作：修改属性','Object: transformer. Action: edit attribute'],['生成脚本','Draft','{ "action": "update", "object": "transformer" }','{ "action": "update", "object": "transformer" }',0,1],['校验','Check','发现缺少必填字段 "attribute"','Required field "attribute" is missing'],['自动修复','Repair','补上 "attribute": "rated_capacity"','Adds "attribute": "rated_capacity"',1],['再次校验','Check again','通过，可以导出','Passes, ready to export']]},
+ {n:['需求不明确','Ambiguous request'],q:['测试站点里的设备','Test the equipment in the station'],
+  s:[['理解需求','Understand','对象不明确，操作也没有说明','The object is unclear and no action is given'],['反馈','Ask back','列出可能的方向','Lists the options'],['人工选择','Person decides','A 新建设备　B 修改属性　C 检查连接','A create equipment   B edit attributes   C check connections',1],['规划步骤','Plan','按选择的方向继续','Continues with the chosen option']]}];
+let ag=0;
+function agent(){$('agc').innerHTML=A.map((a,i)=>`<button type="button" aria-pressed="${i===ag}" data-i="${i}">${L(...a.n)}</button>`).join('');
+ $('agq').textContent=L('“'+A[ag].q[0]+'”','“'+A[ag].q[1]+'”');
+ $('agt').innerHTML=A[ag].s.map(s=>`<li class="${s[4]?'hit':''}"><b>${L(s[0],s[1])}</b>${s[5]?'<code>':'<span>'}${esc(L(s[2],s[3]))}${s[5]?'</code>':'</span>'}</li>`).join('')}
+$('agc').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!==undefined){ag=+i;agent();$('agc').children[ag].focus()}});
 
 // 北京地图。均值来自 北京轨迹_hex.py
 const M=[439.3,425.8,401.8,370.2,332.1,289.6,243.4,194.8,147.8],B=[50,150,300,450,600];
@@ -21,7 +37,7 @@ let H=[],hp=[],hs=-1;
 function beijing(){const r=+$('rel').value-1,d=(M[r]/M[4]-1)*100;
  $('rel').setAttribute('aria-valuetext',(r+1)*10+'%');
  $('hexp').textContent=(r+1)*10+'%';
- $('hexs').textContent=L(`的把握。可达医疗资源平均 ${M[r].toFixed(1)} 分`,`certainty. Mean score of reachable care: ${M[r].toFixed(1)}`)+(r===4?L('。拖动滑块试试。','. Move the slider to compare.'):L(`，比 50% 把握时${d<0?'少':'多'} ${Math.abs(d).toFixed(0)}%。`,`, ${Math.abs(d).toFixed(0)}% ${d<0?'less':'more'} than at 50%.`));
+ $('hexs').textContent=L(`可靠性要求。可达医疗资源平均 ${M[r].toFixed(1)} 分`,`reliability. Mean score of reachable care: ${M[r].toFixed(1)}`)+(r===4?L('。拖动滑块可调整。','. Move the slider to compare.'):L(`，比 50% 可靠性时${d<0?'少':'多'} ${Math.abs(d).toFixed(0)}%。`,`, ${Math.abs(d).toFixed(0)}% ${d<0?'less':'more'} than at 50%.`));
  hp.forEach((p,i)=>p.style.fill=`var(--q${bin(H[i].v[r])})`);
  $('tip2').hidden=true;if(hs>=0)hp[hs].classList.remove('on');hs=-1;
  $('key2').innerHTML=['< 50','50–149','150–299','300–449','450–599','≥ 600'].map((t,i)=>`<span><i style="background:var(--q${i})"></i>${t}</span>`).join('');
@@ -33,7 +49,7 @@ function hover(e){const i=hp.indexOf(e.target);if(hs>=0)hp[hs].classList.remove(
  const b=$('map2').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;t.style.left=Math.max(4,Math.min(x+12,b.width-t.offsetWidth-4))+'px';t.style.top=(y>54?y-44:y+18)+'px'}
 $('svg2').addEventListener('pointermove',hover);$('svg2').addEventListener('click',hover);$('svg2').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hover({target:null})});
 P.forEach(c=>{const x=document.createElementNS(NS,'text');x.setAttribute('x',c[2]);x.setAttribute('y',c[3]);x.setAttribute('font-size',30);$('svg2').append(x)});
-function ring(){const R=[['10% 的把握','10% certainty',454.404,.398],['50% 的把握','50% certainty',345.764,.386],['90% 的把握','90% certainty',159.78,.306]];
+function ring(){const R=[['10% 可靠性','10% reliability',454.404,.398],['50% 可靠性','50% reliability',345.764,.386],['90% 可靠性','90% reliability',159.78,.306]];
  $('ring').innerHTML=`<div class="tw">${[[L('平均可达医疗资源','Mean reachable care'),2,460,v=>Math.round(v),'q3'],[L('基尼系数（越小越平均）','Gini coefficient (lower is more equal)'),3,.42,v=>v.toFixed(3),'loss']].map(m=>`<div><b>${m[0]}</b>${R.map(r=>`<div class="row" style="grid-template-columns:6.6em minmax(0,1fr)"><span>${L(r[0],r[1])}</span><div class="bar"><i style="--c:var(--${m[4]});width:${r[m[1]]/m[2]*100}%"></i><span>${m[3](r[m[1]])}</span></div></div>`).join('')}</div>`).join('')}</div>`}
 
 // 论文一：几率比 = exp(系数)，区间 = exp(系数 ± 1.96 标准误)，TBS 101204 表 A1、A2
@@ -84,7 +100,7 @@ function rmap(){const c={};H.forEach(r=>{const n=r.d.match(/-?\d+/g).map(Number)
  const q=c[392];$('svg3').setAttribute('viewBox',`${q[0]-240} ${q[1]-190} 440 380`);
  rp=H.map(r=>add($('svg3'),r.d));RL.forEach(l=>{const x=document.createElementNS(NS,'text');x.setAttribute('x',c[l[2]][0]+l[3]);x.style.textAnchor=l[4];x.setAttribute('y',c[l[2]][1]+5);x.setAttribute('font-size',14);x.style.strokeWidth='3.5px';const g=document.createElementNS(NS,'path'),[X,Y]=c[l[2]],e=l[3]<0?6:-6;g.setAttribute('class','ld');g.setAttribute('d',`M${X} ${Y}H${X+l[3]+e/1.5}`);const o=document.createElementNS(NS,'circle');o.setAttribute('class','ld');o.setAttribute('cx',X);o.setAttribute('cy',Y);o.setAttribute('r',3);$('svg3').append(g,o,x)})}
 
-function all(){names();beijing();ring();odds();rollout();cube();gis()}
+function all(){names();agent();beijing();ring();odds();rollout();cube();gis()}
 $('lang').addEventListener('click',all);// lang.js 先切换语言
 addEventListener('hashchange',route);all();route();
 const add=(svg,d,fill,before)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');if(fill)p.style.fill=fill;svg.insertBefore(p,before||svg.querySelector('.ov'));return p};

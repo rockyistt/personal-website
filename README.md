@@ -1,8 +1,8 @@
 # 董鲁祺的个人网站 / Luqi Dong's personal website
 
-介绍我是谁、做过哪些项目。中英文双语，支持深色模式。
+个人介绍、项目、论文与专利，中英文双语。
 
-A bilingual (Chinese and English) site about who I am and what I have worked on.
+A bilingual (Chinese and English) site covering background, projects, publications and patents.
 
 ## 本地查看 / Run locally
 
@@ -19,7 +19,7 @@ The site is static. Everything is in `public/` and there is no build step.
 
 - `index.html`：所有页面的文字 / all page text
 - `site.css`、`theme-luka.css`：样式 / styles
-- `site.js`、`lang.js`、`theme.js`：地图和图表、语言切换、深色模式 / maps and charts, language, dark mode
+- `site.js`、`lang.js`：地图和图表、语言切换 / maps and charts, language
 - `*.json`：地图数据 / map data
 
 Vercel 按 `vercel.json` 直接发布 `public/`。
